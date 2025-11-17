@@ -12,12 +12,12 @@ namespace LivrosAutoresMongoDb.Models
     {
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
-        public string Id {  get; set; }
-        public string Title { get; set; }
+        public string Id {  get; private set; }
+        public string Title { get; private set; }
 
         [BsonRepresentation(BsonType.ObjectId)]
-        public string AuthorId { get; set; }
-        public string Year { get; set; }
+        public string AuthorId { get; private set; }
+        public string Year { get; private set; }
 
         public Book(string title, string authorId, string year)
         {

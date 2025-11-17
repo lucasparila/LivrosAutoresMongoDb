@@ -170,8 +170,8 @@ namespace LivrosAutoresMongoDb.Services
 
                 var filtroAutor = Builders<Author>.Filter.Eq(a => a.Id, livro.AuthorId);
                 var autor = await Authors.Find(filtroAutor).FirstOrDefaultAsync();
-                autor.Name = nomeNovoAutor;
-                autor.Country = paisNovoAutor;
+                autor.setName(nomeNovoAutor);
+                autor.setCountry(paisNovoAutor);
 
                 await Authors.ReplaceOneAsync(filtroAutor, autor);
                 return new ResultadoVerificado(true, "SUCESSO: Autor atualizado.", null);

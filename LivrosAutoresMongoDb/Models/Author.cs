@@ -12,9 +12,9 @@ namespace LivrosAutoresMongoDb.Models
     {
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; }
-        public string Name {  get; set; } 
-        public string Country { get; set; }
+        public string Id { get; private set; }
+        public string Name {  get; private set; } 
+        public string Country { get; private set; }
 
         public Author(string name, string country)
         {
@@ -22,6 +22,15 @@ namespace LivrosAutoresMongoDb.Models
             Country = country;
         }
 
+        public void setName (string name)
+        {
+            this.Name = name;
+        }
+
+        public void setCountry(string country)
+        {
+            this.Country = country;
+        }
         public override string ToString()
         {
             return $"Autor: {Name}\n" +

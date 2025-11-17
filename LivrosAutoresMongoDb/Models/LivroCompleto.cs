@@ -8,10 +8,10 @@ namespace LivrosAutoresMongoDb.Models
 {
     public class LivroCompleto
     {
-        public string Titulo { get; set; }
-        public string Ano { get; set; }
-        public string NomeAutor { get; set; }
-        public string NacionalidadeAutor { get; set; }
+        public string Titulo { get; private set; }
+        public string Ano { get; private set; }
+        public string NomeAutor { get; private set; }
+        public string NacionalidadeAutor { get; private set; }
 
         public LivroCompleto(string titulo, string ano, string nomeAutor, string nacionalidadeAutor)
         {
